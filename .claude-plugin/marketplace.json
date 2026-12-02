@@ -16,6 +16,24 @@
       "skills": [
         "./skills/competitor-analysis"
       ]
+    },
+    {
+      "name": "design-review",
+      "description": "设计审查：总结本次界面改动涉及的方面，从规范一致性、视觉 UI、交互、文案四个维度打分并给出修改建议",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/design-review"
+      ]
+    },
+    {
+      "name": "ecommerce-image-editing",
+      "description": "电商生图 6 个场景：白底图、元素替换、文字编辑、元素添加、元素移除、虚拟模特",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ecommerce-image-editing"
+      ]
     }
   ]
 }

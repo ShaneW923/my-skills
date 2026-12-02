@@ -9,6 +9,8 @@
 | Skill | 说明 |
 |---|---|
 | [competitor-analysis](skills/competitor-analysis/) | 竞品分析六步法：明确目标 → 划定竞品范围 → 多源取证（官网 / 文档 / 发布信息 / 真实用户反馈）→ 统一维度拆解（AI 产品额外拆 Agent / Tool / Memory / Skill / Context / Multi-Agent）→ 分析方法提炼 → 输出"做对了什么 / 做错了什么 / 对我们的启示" |
+| [design-review](skills/design-review/) | 设计审查：先总结这一次界面改动涉及哪些方面，再从规范一致性、视觉 UI、交互、文案四个维度对照设计规范检查、打分（1～5），给出按优先级排好的修改建议；只审查、不改代码 |
+| [ecommerce-image-editing](skills/ecommerce-image-editing/) | 电商生图：智能白底图、元素替换、图片文字编辑、元素添加、元素移除、虚拟模特 6 个场景，每个场景写清需求确认、提示词模板、质量要求和批量处理 |
 
 ## Skill 的结构
 
