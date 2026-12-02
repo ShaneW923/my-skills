@@ -1,0 +1,21 @@
+{
+  "name": "my-skills",
+  "owner": {
+    "name": "ShaneW923"
+  },
+  "metadata": {
+    "description": "我在日常产品工作中沉淀的 Claude Skills 合集",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "competitor-analysis",
+      "description": "竞品分析六步法：明确目标、划定范围、多源取证、统一维度拆解（含 AI Agent 能力）、分析提炼，输出做对了什么 / 做错了什么 / 对我们的启示",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/competitor-analysis"
+      ]
+    }
+  ]
+}
