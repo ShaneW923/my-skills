@@ -1,6 +1,8 @@
 # My Skills
 
-我在日常产品工作中沉淀的 [Claude Skills](https://docs.claude.com/en/docs/claude-code/skills) 合集。每个 Skill 都是一套可复用的工作方法，装好之后 Claude 会在合适的场景自动调用。
+我在日常产品工作中沉淀的 AI Agent Skills 合集。
+
+每个 Skill 都是一套可复用的工作方法：用 Markdown 写成的流程说明，加上参考资料和模板。它不依赖任何特定的模型或平台，可以交给任何能读取指令的大模型或智能体使用。
 
 ## Skills 列表
 
@@ -8,45 +10,53 @@
 |---|---|
 | [competitor-analysis](skills/competitor-analysis/) | 竞品分析六步法：明确目标 → 划定竞品范围 → 多源取证（官网 / 文档 / 发布信息 / 真实用户反馈）→ 统一维度拆解（AI 产品额外拆 Agent / Tool / Memory / Skill / Context / Multi-Agent）→ 分析方法提炼 → 输出"做对了什么 / 做错了什么 / 对我们的启示" |
 
-## 安装
+## Skill 的结构
 
-### 方式一：Claude Code 插件市场（推荐）
+```
+<skill-name>/
+├── SKILL.md       # 主流程：开头的 name / description 说明何时使用，正文是具体步骤
+├── references/    # 参考资料，执行到相应步骤时再读
+└── assets/        # 模板等输出用素材
+```
 
-在 Claude Code 中运行：
+`SKILL.md` 采用通用的 Agent Skills 格式（Markdown + YAML 头信息），本身就是纯文本说明，任何模型都能直接读懂。
+
+## 使用方式
+
+### 1. 支持 Skills 格式的智能体
+
+很多智能体工具可以直接加载 `SKILL.md` 格式的 Skill。把需要的 Skill 文件夹复制到该工具的 skills 目录即可（具体路径见各工具文档）：
+
+```bash
+git clone https://github.com/ShaneW923/my-skills.git
+cp -R my-skills/skills/competitor-analysis <你的工具的 skills 目录>/
+```
+
+装好之后，智能体会根据 `description` 在合适的场景自动调用。
+
+### 2. 其他模型或智能体
+
+不支持 Skills 格式也没关系，Skill 的本质就是一份工作说明：
+
+- 把 `SKILL.md` 的内容作为系统提示词、自定义指令或项目说明
+- 把 `references/` 和 `assets/` 下的文件作为知识库文件上传，或在对话中附上
+- 也可以在对话开头直接说："请按照下面这份工作方法完成任务"，再粘贴 `SKILL.md`
+
+### 3. 插件市场安装（可选）
+
+仓库根目录的 `.claude-plugin/marketplace.json` 是插件清单，供支持这种插件市场格式的工具使用（如 Claude Code）：
 
 ```
 /plugin marketplace add ShaneW923/my-skills
 /plugin install competitor-analysis@my-skills
 ```
 
-### 方式二：手动复制
-
-把需要的 Skill 文件夹复制到 `~/.claude/skills/`（对所有项目生效），或者复制到项目的 `.claude/skills/`（只对该项目生效）：
-
-```bash
-git clone https://github.com/ShaneW923/my-skills.git
-cp -R my-skills/skills/competitor-analysis ~/.claude/skills/
-```
-
-### 方式三：Claude.ai
-
-把 Skill 文件夹打包成 zip，在 Claude.ai 的 设置 → Capabilities → Skills 中上传。
-
-## 目录结构
-
-```
-my-skills/
-├── .claude-plugin/
-│   └── marketplace.json   # 插件市场清单
-└── skills/
-    └── <skill-name>/
-        ├── SKILL.md       # 主流程（必需）
-        ├── references/    # 按需加载的参考资料
-        └── assets/        # 模板等输出用素材
-```
-
 ## 新增 Skill
 
-1. 在 `skills/` 下新建文件夹，写好 `SKILL.md`（frontmatter 需包含 `name` 和 `description`）
+1. 在 `skills/` 下新建文件夹，写好 `SKILL.md`（头信息需包含 `name` 和 `description`）
 2. 在 `.claude-plugin/marketplace.json` 的 `plugins` 里加一条
 3. 更新本 README 的 Skills 列表
+
+## 许可证
+
+[MIT](LICENSE)
